@@ -28,18 +28,18 @@ export default function Footer({ label, full = false }) {
               </span>
               <span className="brand__text">Para Alexandra</span>
             </a>
-            <p className="footer__tagline">Hecho con calma, para ti.</p>
+            <p className="footer__tagline">Lo hice pensando en ti.</p>
           </div>
           <nav className="footer__nav" aria-label="Las apps">
             <div className="footer__col">
-              <h3>Piezas</h3>
+              <h3>Los apartados</h3>
               <a href="cartas.html">Cartas y mensajes</a>
               <a href="musica.html">Música y ambiente</a>
               <a href="galeria.html">Galería visual</a>
             </div>
             <div className="footer__col">
-              <h3>En esta página</h3>
-              <a href="#apps">Las tres piezas</a>
+              <h3>En este sitio</h3>
+              <a href="#apps">Los apartados</a>
               <a href="#note-title">La nota</a>
               <a href="#contenido">Volver arriba</a>
             </div>

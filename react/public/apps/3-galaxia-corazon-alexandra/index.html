@@ -83,11 +83,9 @@
 <canvas id="galaxyCanvas"></canvas>
 
 <div class="space-music">
-  <button id="musicBtn" type="button" data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
+  <button id="musicBtn" type="button" data-shared-music data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
   <span>Sonido Estelar — Para Alexandra</span>
-  <audio id="bgAudio" loop>
-    <source src="" type="audio/mpeg">
-  </audio>
+  
 </div>
 
 <script>
@@ -140,11 +138,11 @@
   }
 
   const orbitItems = [
-    { text: "Eres mi sol ☀️", angle: 0, radiusX: 0.36, radiusY: 0.14, icon: "💑" },
-    { text: "Amor de mi vida", angle: 1.05, radiusX: 0.38, radiusY: 0.15, icon: "💖" },
-    { text: "Eres preciosa", angle: 2.1, radiusX: 0.35, radiusY: 0.14, icon: "✨" },
+    { text: "Qué bueno compartir ratos ☀️", angle: 0, radiusX: 0.36, radiusY: 0.14, icon: "💑" },
+    { text: "Un recuerdo bonito", angle: 1.05, radiusX: 0.38, radiusY: 0.15, icon: "💖" },
+    { text: "Me gusta tu sonrisa", angle: 2.1, radiusX: 0.35, radiusY: 0.14, icon: "✨" },
     { text: "Me encantas", angle: 3.15, radiusX: 0.37, radiusY: 0.15, icon: "🌹" },
-    { text: "Siempre juntos", angle: 4.2, radiusX: 0.36, radiusY: 0.14, icon: "💍" },
+    { text: "Gracias por estar", angle: 4.2, radiusX: 0.36, radiusY: 0.14, icon: "💍" },
     { text: "Alexandra ❤️", angle: 5.25, radiusX: 0.38, radiusY: 0.15, icon: "🥰" }
   ];
 
@@ -247,14 +245,6 @@
     requestAnimationFrame(draw);
   }
   draw();
-
-  const bgAudio = document.getElementById('bgAudio');
-  const musicBtn = document.getElementById('musicBtn');
-  let playing = false;
-  let timer = null;
-
-  musicBtn.addEventListener('click', () => window.AlexandraMusic.toggle().catch(() => {}));
-  document.addEventListener('alexandra:music-state', (event) => { playing = event.detail.playing; });
 </script>
 <script src="../../packages/audio/shared-music.js"></script>
 </body>

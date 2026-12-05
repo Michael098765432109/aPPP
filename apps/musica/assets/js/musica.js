@@ -1,4 +1,4 @@
-﻿import { AmbientEngine, MOODS } from "../../../../packages/audio/engine.js";
+import { AmbientEngine, MOODS } from "../../../../packages/audio/engine.js";
 import {
   initReveal,
   initThemeToggle,
@@ -40,13 +40,27 @@ let frame = 0;
 initThemeToggle();
 initReveal();
 
+window.AlexandraMusic.init().then((player) => {
+  fileEl = player.audio;
+  if (localStorage.getItem("alexandra-user-track-set") === "true") {
+    fileLabel = player.getTrackName();
+    mode = "file";
+  } else if (player.isPlaying()) {
+    mode = "global";
+  }
+  render();
+}).catch((error) => console.warn("No se pudo recuperar la canción guardada:", error));
+
 /* ---------- Estado visual ---------- */
 
-const isPlaying = () =>
-  mode === "file" ? Boolean(fileEl && !fileEl.paused) : engine.playing;
+const isPlaying = () => mode === "blend"
+  ? Boolean((fileEl && !fileEl.paused) || engine.playing)
+  : mode === "file" || mode === "global"
+    ? Boolean(fileEl && !fileEl.paused)
+    : engine.playing;
 
 function activeAnalyser() {
-  if (mode === "file") return isPlaying() ? fileAnalyser : null;
+  if (mode === "file" || mode === "global" || mode === "blend") return isPlaying() ? fileAnalyser : null;
   return engine.playing ? engine.getAnalyser() : null;
 }
 
@@ -70,13 +84,13 @@ function render() {
   });
 
   if (mode === "file" && fileLabel) {
-    status.textContent = `${fileLabel} Â· tu canciÃ³n`;
+    status.textContent = `${fileLabel} · tu canción`;
   } else {
     const current = MOODS.find((item) => item.id === mood);
-    status.textContent = `${current.label} Â· ${playing ? "en vivo" : "en pausa"}`;
+    status.textContent = `${current.label} · ${playing ? "en vivo" : "en pausa"}`;
   }
 
-  fileName.textContent = fileLabel || "O escucha tu propia mÃºsica";
+  fileName.textContent = fileLabel || "O escucha tu propia música";
   clearBtn.hidden = !fileLabel;
   resumeBtn.hidden = !fileLabel || mode === "file";
 
@@ -182,35 +196,41 @@ function startLoop() {
 async function togglePlayback() {
   try {
     if (isPlaying()) {
-      if (mode === "file" && fileEl) window.AlexandraMusic.pause();
-      else engine.stop();
-    } else if (mode === "file" && fileEl) {
+      if ((mode === "file" || mode === "blend" || mode === "global") && window.AlexandraMusic.isPlaying()) window.AlexandraMusic.pause();
+      if ((mode === "ambient" || mode === "blend") && engine.playing) engine.stop();
+    } else if ((mode === "file" || mode === "global" || mode === "blend") && fileEl) {
       engine.stop();
       if (engine.ctx?.state === "suspended") await engine.ctx.resume();
       attachFileGraph();
       await window.AlexandraMusic.play();
     } else {
-      if (fileEl) fileEl.pause();
       await engine.start();
     }
   } catch (error) {
     console.error("No se pudo reproducir el audio:", error);
-    status.textContent = "El navegador bloqueÃ³ el audio. Intenta de nuevo.";
+    status.textContent = "El navegador bloqueó el audio. Intenta de nuevo.";
   }
 
   render();
 }
 
 async function selectMood(id) {
-  if (mode === "file" && fileEl) window.AlexandraMusic.pause();
+  if (mode === "file") {
+    window.AlexandraMusic.pause();
+    mode = "ambient";
+  } else if (mode === "global" || mode === "blend") {
+    mode = "blend";
+  } else {
+    mode = "ambient";
+  }
 
-  mode = "ambient";
   mood = id;
   stage.dataset.mood = id;
   engine.setMood(id);
 
   try {
     await engine.start();
+    if ((mode === "global" || mode === "blend") && fileEl && !fileEl.paused && !fileAnalyser) attachFileGraph();
   } catch (error) {
     console.error("No se pudo iniciar el ambiente:", error);
   }
@@ -218,7 +238,7 @@ async function selectMood(id) {
   render();
 }
 
-/* ---------- CanciÃ³n propia ---------- */
+/* ---------- Canción propia ---------- */
 
 function attachFileGraph() {
   if (!fileEl || fileSource || engine.ctx?.state !== "running") return;
@@ -242,7 +262,7 @@ async function loadFile(file) {
     try {
       if (engine.ctx.state === "suspended") await engine.ctx.resume();
     } catch {
-      /* el navegador pedirÃ¡ un gesto; el botÃ³n de play lo resuelve */
+      /* el navegador pedirá un gesto; el botón de play lo resuelve */
     }
 
     fileEl = window.AlexandraMusic.audio;
@@ -261,9 +281,9 @@ async function loadFile(file) {
       /* queda cargada y en pausa hasta que pulse play */
     }
   } catch (error) {
-    console.error("No se pudo abrir la canciÃ³n:", error);
+    console.error("No se pudo abrir la canción:", error);
     fileLabel = "";
-    status.textContent = "No se pudo abrir esa canciÃ³n. Prueba con otro archivo.";
+    status.textContent = "No se pudo abrir esa canción. Prueba con otro archivo.";
   }
 
   render();
@@ -287,7 +307,7 @@ async function resumeFile() {
     mode = "file";
     await window.AlexandraMusic.play();
   } catch (error) {
-    console.error("No se pudo reanudar la canciÃ³n:", error);
+    console.error("No se pudo reanudar la canción:", error);
   }
   render();
 }
@@ -304,7 +324,7 @@ volume.addEventListener("input", () => {
   const value = Number(volume.value);
   volumeValue.textContent = String(value);
   engine.setVolume(value / 100);
-  if (mode === "file") window.AlexandraMusic.setVolume(value / 100);
+  if (mode === "file" || mode === "global" || mode === "blend") window.AlexandraMusic.setVolume(value / 100);
 });
 
 fileInput.addEventListener("change", () => {
@@ -325,20 +345,10 @@ document.addEventListener("keydown", (event) => {
 const observer = new ResizeObserver(resize);
 observer.observe(canvas);
 
-window.addEventListener("pagehide", () => {
-  engine.stop();
-  if (mode === "file") fileEl?.pause();
-});
+window.addEventListener("pagehide", () => engine.stop());
 
 render();
 resize();
 startLoop();
 
-window.AlexandraMusic.init().then((player) => {
-  if (localStorage.getItem("alexandra-user-track-set") !== "true") return;
-  fileEl = player.audio;
-  fileLabel = player.getTrackName();
-  mode = "file";
-  render();
-}).catch((error) => console.warn("No se pudo recuperar la canción guardada:", error));
 

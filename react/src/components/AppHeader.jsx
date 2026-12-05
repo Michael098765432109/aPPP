@@ -23,7 +23,7 @@ function SharedMusicToggle() {
       data-shared-music
       data-default-track={defaultTrackUrl}
       aria-pressed={playing}
-      aria-label={playing ? "Pausar canción" : "Reproducir canción"}
+        aria-label={playing ? "Pausar canción" : "Reproducir canción"}
     >
       <span className="sound-bars" aria-hidden="true">
         <span></span>

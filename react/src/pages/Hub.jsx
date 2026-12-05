@@ -16,7 +16,7 @@ const APPS = [
     index: "01",
     kicker: "Palabras",
     title: "Cartas",
-    desc: "Lo que siento, escrito sin atropellos. Ábrelas cuando quieras.",
+    desc: "Unas cosas que quería contarte. Léelas cuando te nazca.",
     meta: `${letters.length} cartas · ${letters.reduce((total, letter) => total + letter.minutes, 0)} min`,
     href: "cartas.html",
     delay: 0,
@@ -28,7 +28,7 @@ const APPS = [
     index: "02",
     kicker: "Sonido",
     title: "Música",
-    desc: "Un ambiente que se genera en vivo y no se repite. Para bajar el ruido.",
+    desc: "Un poco de música para acompañarte mientras estás por aquí.",
     meta: "3 atmósferas · en vivo",
     href: "musica.html",
     delay: 120,
@@ -40,7 +40,7 @@ const APPS = [
     index: "03",
     kicker: "Luz",
     title: "Galería",
-    desc: "Nueve instantes para mirar sin prisa: luz, noche y calma.",
+    desc: "Algunas fotos que me gustan. Ojalá también te saquen una sonrisa.",
     meta: "9 imágenes",
     href: "galeria.html",
     delay: 240,
@@ -114,18 +114,18 @@ export default function Hub() {
 
           <div className="hero__inner">
             <p className="eyebrow hero__eyebrow" data-reveal>
-              Un espacio hecho con calma
+              Unas cosas para ti
             </p>
             <h1 className="hero__title" id="hero-title" data-reveal style={{ "--delay": 90 }}>
               <span className="hero__name">Alexandra,</span>
-              <span className="hero__accent">todo lo que no supe decirte.</span>
+              <span className="hero__accent">algunas cosas que quería decirte.</span>
             </h1>
             <p className="hero__intro" data-reveal style={{ "--delay": 180 }}>
-              No es una página. Es una pausa para nosotros: cartas, música y luz. Sin prisa. Sin presión.
+              Hice este rinconcito para ti: hay unas cartas, música y algunas fotos. Puedes verlo a tu ritmo.
             </p>
             <div className="hero__actions" data-reveal style={{ "--delay": 270 }}>
               <a className="btn btn--primary btn--lg" href="cartas.html">
-                Abrir las cartas
+                Ver las cartas
                 <ArrowUpRightIcon size={16} className="btn__arrow" />
               </a>
               <a className="btn btn--ghost btn--lg" href="musica.html">
@@ -144,7 +144,7 @@ export default function Hub() {
                   <circle cx="6" cy="18" r="3" />
                   <circle cx="16" cy="16" r="3" />
                 </svg>
-                Solo respirar
+                Poner música
               </a>
             </div>
             <p className="hero__micro" data-reveal style={{ "--delay": 340 }}>
@@ -174,13 +174,12 @@ export default function Hub() {
           <div className="container">
             <div className="apps__head">
               <div className="section-head">
-                <p className="eyebrow">Tres piezas</p>
+                <p className="eyebrow">Algunas cosas</p>
                 <h2 className="section-title" id="apps-title" data-reveal>
-                  Tres formas de estar cerca.
+                  Por si te apetece mirar algo más.
                 </h2>
                 <p className="section-sub" data-reveal style={{ "--delay": 90 }}>
-                  Cada una vive en su propio espacio, con su propio tiempo. Puedes entrar y salir cuando
-                  quieras.
+                  Son cosas que quería compartir contigo. Mira lo que te apetezca y vuelve cuando quieras.
                 </p>
               </div>
               <p className="apps__hint">
@@ -225,19 +224,17 @@ export default function Hub() {
               <div className="note__head">
                 <p className="eyebrow">Una nota antes de entrar</p>
                 <h2 className="note__title" id="note-title">
-                  No vengo a exigirte nada.
+                  Solo quería decirte esto.
                 </h2>
               </div>
               <div className="note__body">
                 <p>
-                  No vengo a pedirte que olvides, ni a convencerte de que todo está bien. Vengo a decirte
-                  que lo siento, que te escucho y que quiero hacer las cosas distinto.
+                  Sé que hubo cosas que pude hacer mejor. Lo siento y quiero aprender a escucharte de verdad.
                 </p>
                 <p>
-                  Si quieres hablar, aquí estoy. Si necesitas tiempo, tómalo. Si un día decides que no,
-                  también voy a respetarlo.
+                  Si quieres hablar, aquí estoy. Si prefieres tener tiempo, lo entiendo.
                 </p>
-                <p>Esto es solo una forma más tranquila de acercarme. El resto es tuyo.</p>
+                <p>Quería decírtelo con calma. No tienes que responder.</p>
                 <p className="note__sign">Con cariño.</p>
               </div>
               <span className="note__seal" aria-hidden="true">

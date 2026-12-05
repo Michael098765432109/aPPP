@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AmbientEngine, MOODS } from "../../../packages/audio/engine.js";
 import { prefersReducedMotion } from "../../../assets/js/ui.js";
 import { usePageEffects, useTheme } from "../lib/hooks.js";
@@ -17,20 +17,20 @@ const SOUND_CARDS = [
   {
     id: "amanecer",
     title: "Amanecer",
-    desc: "Pads cÃ¡lidos que suben como la luz de la maÃ±ana. Para empezar sin prisa.",
-    meta: "Tonalidad mayor Â· 15 s por acorde"
+    desc: "Pads cálidos que suben como la luz de la mañana. Para empezar sin prisa.",
+    meta: "Tonalidad mayor · 15 s por acorde"
   },
   {
     id: "lluvia",
     title: "Lluvia",
     desc: "Ruido suave y notas bajas, como una ventana entreabierta. Para cuando la cabeza no se apaga.",
-    meta: "Filtro oscuro Â· lluvia sintetizada"
+    meta: "Filtro oscuro · lluvia sintetizada"
   },
   {
     id: "estrellas",
     title: "Estrellas",
-    desc: "Acordes lentos, casi suspendidos, con mucha reverberaciÃ³n. Para mirar el techo y respirar.",
-    meta: "Registro grave Â· 19 s por acorde"
+    desc: "Acordes lentos, casi suspendidos, con mucha reverberación. Para mirar el techo y respirar.",
+    meta: "Registro grave · 19 s por acorde"
   }
 ];
 
@@ -84,11 +84,15 @@ export default function Musica() {
   useEffect(() => {
     let active = true;
     window.AlexandraMusic.init().then((player) => {
-      if (!active || localStorage.getItem("alexandra-user-track-set") !== "true") return;
+      if (!active) return;
       fileElRef.current = player.audio;
-      setFileLabel(player.getTrackName());
-      setMode("file");
       setPlaying(player.isPlaying());
+      if (localStorage.getItem("alexandra-user-track-set") === "true") {
+        setFileLabel(player.getTrackName());
+        setMode("file");
+      } else if (player.isPlaying()) {
+        setMode("global");
+      }
     }).catch((caught) => console.warn("No se pudo recuperar la canción guardada:", caught));
     return () => { active = false; };
   }, []);
@@ -119,7 +123,7 @@ export default function Musica() {
 
     const activeAnalyser = () => {
       const { mode: currentMode, playing: isOn } = stateRef.current;
-      if (currentMode === "file") return isOn ? fileAnalyserRef.current : null;
+      if (currentMode === "file" || currentMode === "blend" || currentMode === "global") return isOn ? fileAnalyserRef.current : null;
       return engine.playing ? engine.getAnalyser() : null;
     };
 
@@ -225,7 +229,11 @@ export default function Musica() {
   /* ---------- Audio ---------- */
 
   const isPlaying = () =>
-    mode === "file" ? Boolean(fileElRef.current && !fileElRef.current.paused) : engine.playing;
+    mode === "blend"
+      ? Boolean((fileElRef.current && !fileElRef.current.paused) || engine.playing)
+      : mode === "file" || mode === "global"
+        ? Boolean(fileElRef.current && !fileElRef.current.paused)
+        : engine.playing;
 
   const attachFileGraph = () => {
     const audio = fileElRef.current;
@@ -246,37 +254,44 @@ export default function Musica() {
   const togglePlayback = async () => {
     try {
       if (isPlaying()) {
-        if (mode === "file" && fileElRef.current) window.AlexandraMusic.pause();
-        else engine.stop();
+        if ((mode === "file" || mode === "global" || mode === "blend") && fileElRef.current && !fileElRef.current.paused) window.AlexandraMusic.pause();
+        if ((mode === "ambient" || mode === "blend") && engine.playing) engine.stop();
         setPlaying(false);
-      } else if (mode === "file" && fileElRef.current) {
+      } else if ((mode === "file" || mode === "global" || mode === "blend") && fileElRef.current) {
         engine.stop();
         if (engine.ctx?.state === "suspended") await engine.ctx.resume();
         attachFileGraph();
         await window.AlexandraMusic.play();
         setPlaying(true);
       } else {
-        if (fileElRef.current) fileElRef.current.pause();
         await engine.start();
         setPlaying(true);
       }
       setError(null);
     } catch (caught) {
       console.error("No se pudo reproducir el audio:", caught);
-      setError("El navegador bloqueÃ³ el audio. Intenta de nuevo.");
+      setError("El navegador bloqueó el audio. Intenta de nuevo.");
     }
   };
 
   const selectMood = async (id) => {
-    if (mode === "file" && fileElRef.current) window.AlexandraMusic.pause();
-
-    setMode("ambient");
+    if (mode === "global" || mode === "blend") {
+      await window.AlexandraMusic.init();
+      fileElRef.current = window.AlexandraMusic.audio;
+      setMode("blend");
+    } else if (mode === "file") {
+      window.AlexandraMusic.pause();
+      setMode("ambient");
+    } else {
+      setMode("ambient");
+    }
     setMood(id);
     setError(null);
     engine.setMood(id);
 
     try {
       await engine.start();
+      if ((mode === "global" || mode === "blend") && fileElRef.current && !fileElRef.current.paused && !fileAnalyserRef.current) attachFileGraph();
       setPlaying(true);
     } catch (caught) {
       console.error("No se pudo iniciar el ambiente:", caught);
@@ -292,7 +307,7 @@ export default function Musica() {
       try {
         if (engine.ctx.state === "suspended") await engine.ctx.resume();
       } catch {
-        /* el navegador pedirÃ¡ un gesto; el botÃ³n de play lo resuelve */
+        /* el navegador pedirá un gesto; el botón de play lo resuelve */
       }
 
       fileElRef.current = window.AlexandraMusic.audio;
@@ -315,9 +330,9 @@ export default function Musica() {
         /* queda cargada y en pausa hasta que pulse play */
       }
     } catch (caught) {
-      console.error("No se pudo abrir la canciÃ³n:", caught);
+      console.error("No se pudo abrir la canción:", caught);
       setFileLabel("");
-      setError("No se pudo abrir esa canciÃ³n. Prueba con otro archivo.");
+      setError("No se pudo abrir esa canción. Prueba con otro archivo.");
     }
   };
 
@@ -342,7 +357,7 @@ export default function Musica() {
       setPlaying(true);
       setError(null);
     } catch (caught) {
-      console.error("No se pudo reanudar la canciÃ³n:", caught);
+      console.error("No se pudo reanudar la canción:", caught);
     }
   };
 
@@ -361,13 +376,13 @@ export default function Musica() {
   useEffect(() => {
     const onPageHide = () => {
       engine.stop();
-      if (stateRef.current.mode === "file") fileElRef.current?.pause();
+      
     };
     window.addEventListener("pagehide", onPageHide);
     return () => {
       window.removeEventListener("pagehide", onPageHide);
       engine.stop();
-      if (stateRef.current.mode === "file") fileElRef.current?.pause();
+      
       if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
     };
   }, [engine]);
@@ -376,8 +391,8 @@ export default function Musica() {
   const status = error
     ? error
     : mode === "file" && fileLabel
-      ? `${fileLabel} Â· tu canciÃ³n`
-      : `${currentMood.label} Â· ${playing ? "en vivo" : "en pausa"}`;
+      ? `${fileLabel} · tu canción`
+      : `${currentMood.label} · ${playing ? "en vivo" : "en pausa"}`;
 
   return (
     <>
@@ -398,15 +413,14 @@ export default function Musica() {
           <div className="container stage__inner">
             <div className="stage__copy">
               <p className="eyebrow" data-reveal>
-                MÃºsica y ambiente
+                Música y ambiente
               </p>
               <h1 className="stage__title" id="musica-title" data-reveal style={{ "--delay": 80 }}>
-                Baja el ruido.
-                <em>QuÃ©date un rato.</em>
+                Un poco de música.
+                <em>Quédate si quieres.</em>
               </h1>
               <p className="stage__intro" data-reveal style={{ "--delay": 150 }}>
-                No es una playlist. Es un ambiente que se genera en vivo, con notas que aparecen y se van.
-                Puedes dejarlo de fondo mientras lees, respiras o no haces nada.
+                Elige un ambiente y déjalo sonar mientras lees, descansas o simplemente haces lo tuyo.
               </p>
 
               <div className="now" data-reveal style={{ "--delay": 210 }}>
@@ -445,7 +459,7 @@ export default function Musica() {
                     onChange={(event) => {
                       const value = Number(event.target.value);
                       setVolume(value);
-                      if (mode === "file") window.AlexandraMusic.setVolume(value / 100);
+                      if (mode === "file" || mode === "global" || mode === "blend") window.AlexandraMusic.setVolume(value / 100);
                     }}
                   />
                   <span className="volume__value">{volume}</span>
@@ -455,7 +469,7 @@ export default function Musica() {
               <div
                 className="moods"
                 role="group"
-                aria-label="Elegir una atmÃ³sfera"
+                aria-label="Elegir una atmósfera"
                 data-reveal
                 style={{ "--delay": 310 }}
               >
@@ -494,11 +508,16 @@ export default function Musica() {
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
                   </svg>
-                  Poner una canciÃ³n
+                  Poner una canción
                 </label>
+                {(mode === "global" || mode === "blend") && fileElRef.current ? (
+                  <span className="btn btn--quiet btn--sm" aria-live="polite">
+                    La canción sigue sonando
+                  </span>
+                ) : null}
                 {fileLabel && mode !== "file" ? (
                   <button className="btn btn--quiet btn--sm" type="button" onClick={resumeFile}>
-                    Mi canciÃ³n
+                    Mi canción
                   </button>
                 ) : null}
                 {fileLabel ? (
@@ -506,10 +525,10 @@ export default function Musica() {
                     Volver a Hasta ese entonces
                   </button>
                 ) : null}
-                <span className="upload__name">{fileLabel || "O escucha tu propia mÃºsica"}</span>
+                <span className="upload__name">{fileLabel || "O escucha tu propia música"}</span>
               </div>
               <p className="stage__note">
-                El ambiente se sintetiza en tu navegador. Nada se sube a ningÃºn lado.
+                El ambiente se sintetiza en tu navegador. Nada se sube a ningún lado.
               </p>
             </div>
 
@@ -520,7 +539,7 @@ export default function Musica() {
                   <span className="orb"></span>
                 </div>
                 <span className="orb-caption" aria-hidden="true">
-                  Respira con el cÃ­rculo
+                  Visualizador
                 </span>
               </div>
             </div>
@@ -530,12 +549,12 @@ export default function Musica() {
         <section className="music-info" aria-labelledby="sounds-title">
           <div className="container">
             <div className="music-info__head">
-              <p className="eyebrow">Tres atmÃ³sferas</p>
+              <p className="eyebrow">Algunos ambientes</p>
               <h2 className="section-title" id="sounds-title" data-reveal>
-                Tres formas de bajar el ruido.
+                Tres ambientes para acompañarte.
               </h2>
               <p className="section-sub" data-reveal style={{ "--delay": 80 }}>
-                Cada una cambia el filtro, el pulso y la lluvia. Nunca suena exactamente igual dos veces.
+                Elige la que te guste y déjala sonar un rato.
               </p>
             </div>
 
@@ -571,7 +590,7 @@ export default function Musica() {
 
             <div className="music-close" data-reveal>
               <p className="music-close__text">
-                No hay ninguna canciÃ³n que tengas que escuchar hasta el final.
+                Puedes parar cuando quieras. La música queda a tu ritmo.
               </p>
               <div className="music-close__actions">
                 <a className="btn btn--ghost" href="index.html">
@@ -579,7 +598,7 @@ export default function Musica() {
                   Volver al inicio
                 </a>
                 <a className="btn btn--primary" href="galeria.html">
-                  Ver la galerÃ­a
+                  Ver la galería
                   <ArrowUpRightIcon className="btn__arrow" />
                 </a>
               </div>
@@ -588,7 +607,7 @@ export default function Musica() {
         </section>
       </main>
 
-      <Footer label="MÃºsica y ambiente" />
+      <Footer label="Música y ambiente" />
     </>
   );
 }

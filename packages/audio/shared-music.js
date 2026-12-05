@@ -1,4 +1,4 @@
-﻿/* Reproductor comÃºn para todas las pÃ¡ginas. El archivo elegido se guarda en IndexedDB. */
+/* Reproductor compartido. La canción elegida se guarda en IndexedDB. */
 (function () {
   if (window.AlexandraMusic) return;
 
@@ -7,6 +7,7 @@
   const STORE = "tracks";
   const TRACK_KEY = "selected";
   const PLAY_KEY = "alexandra-music-enabled";
+  const POSITION_KEY = "alexandra-music-position";
   let databasePromise;
   let trackLoadPromise = null;
   let sourceInitialized = false;
@@ -20,6 +21,37 @@
   audio.loop = true;
   audio.preload = "auto";
   audio.volume = 0.38;
+
+  function sourceKey() {
+    return audio.src || audio.currentSrc || defaultUrl;
+  }
+
+  function savePosition() {
+    if (!Number.isFinite(audio.currentTime)) return;
+    try {
+      localStorage.setItem(POSITION_KEY, String(audio.currentTime));
+      const source = sourceKey();
+      if (source) localStorage.setItem(`${POSITION_KEY}:${source}`, String(audio.currentTime));
+    } catch {}
+  }
+
+  function rememberPlaybackState() {
+    try {
+      localStorage.setItem(PLAY_KEY, String(!audio.paused));
+    } catch {}
+  }
+
+  function restorePosition() {
+    try {
+      const source = sourceKey();
+      const saved = (source && localStorage.getItem(`${POSITION_KEY}:${source}`)) ?? localStorage.getItem(POSITION_KEY);
+      if (saved === null) return;
+      const position = Number(saved);
+      if (Number.isFinite(position) && position >= 0 && Number.isFinite(audio.duration)) {
+        audio.currentTime = audio.duration > 0 ? position % audio.duration : position;
+      }
+    } catch {}
+  }
 
   function openDatabase() {
     if (databasePromise) return databasePromise;
@@ -73,7 +105,7 @@
       button.setAttribute("aria-label", `${playing ? "Pausar" : "Reproducir"}: ${trackName}`);
       button.classList.toggle("is-playing", playing);
       const glyph = button.querySelector("[data-music-glyph]");
-      if (glyph) glyph.textContent = playing ? "âšâš" : "â–¶";
+      if (glyph) glyph.textContent = playing ? "Ⅱ" : "▶";
     });
     document.querySelectorAll("[data-shared-track-name]").forEach((node) => {
       node.textContent = trackName;
@@ -116,12 +148,29 @@
   }
 
   function setSource(url, name, temporaryUrl = null) {
+    const positionBeforeSourceChange = audio.currentTime;
+    const wasPlaying = !audio.paused;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = temporaryUrl;
+    if (Number.isFinite(positionBeforeSourceChange) && positionBeforeSourceChange > 0) {
+      try {
+        localStorage.setItem(POSITION_KEY, String(positionBeforeSourceChange));
+        const source = audio.currentSrc || audio.src;
+        if (source) localStorage.setItem(`${POSITION_KEY}:${source}`, String(positionBeforeSourceChange));
+      } catch {}
+    }
     audio.pause();
+    try { localStorage.setItem(PLAY_KEY, String(wasPlaying)); } catch {}
     audio.src = url;
+    audio.addEventListener("loadedmetadata", restorePosition, { once: true });
     trackName = name || "Hasta ese entonces";
     sourceInitialized = true;
+    if (wasPlaying) {
+      audio.play().catch(() => {
+        waitForGesture();
+        showActivationPrompt();
+      });
+    }
     updateControls();
   }
 
@@ -156,23 +205,26 @@
       trackLoadPromise = readTrack().then((saved) => {
         if (sourceInitialized || !saved?.blob) return;
         const url = URL.createObjectURL(saved.blob);
-        setSource(url, saved.name || "CanciÃ³n de Alexandra", url);
+        setSource(url, saved.name || "Canción de Alexandra", url);
       }).catch((error) => {
-        console.warn("No se pudo recuperar la canciÃ³n guardada:", error);
+        console.warn("No se pudo recuperar la canción guardada:", error);
       });
     }
     await trackLoadPromise;
-    if (!sourceInitialized && defaultUrl) setSource(defaultUrl, "Hasta ese entonces");
+    if (!sourceInitialized && defaultUrl) {
+      setSource(defaultUrl, "Hasta ese entonces");
+      audio.addEventListener("loadedmetadata", restorePosition, { once: true });
+    }
 
-    localStorage.setItem(PLAY_KEY, "true");
-    if (audio.src && audio.paused) {
+    let shouldPlay = false;
+    try { shouldPlay = localStorage.getItem(PLAY_KEY) === "true"; } catch {}
+    if (shouldPlay && audio.src && audio.paused) {
       try {
         await audio.play();
         hideActivationPrompt();
       } catch {
         waitForGesture();
         showActivationPrompt();
-        /* El navegador puede requerir otro toque tras cambiar de pÃ¡gina. */
       }
     }
     updateControls();
@@ -181,8 +233,8 @@
 
   async function play() {
     if (!audio.src && defaultUrl) setSource(defaultUrl, "Hasta ese entonces");
-    if (!audio.src) throw new Error("No hay una canciÃ³n disponible");
-    localStorage.setItem(PLAY_KEY, "true");
+    if (!audio.src) throw new Error("No hay una canción disponible");
+    try { localStorage.setItem(PLAY_KEY, "true"); } catch {}
     await audio.play();
     hideActivationPrompt();
     updateControls();
@@ -191,7 +243,9 @@
 
   function pause() {
     stopGestureRetry();
+    savePosition();
     audio.pause();
+    try { localStorage.setItem(PLAY_KEY, "false"); } catch {}
     updateControls();
     return false;
   }
@@ -203,7 +257,7 @@
 
   async function setUserTrack(file, options = {}) {
     if (!file) return false;
-    const name = file.name.replace(/\.[^.]+$/, "") || "CanciÃ³n de Alexandra";
+    const name = file.name.replace(/\.[^.]+$/, "") || "Canción de Alexandra";
     await writeTrack({ blob: file, name, type: file.type || "audio/mpeg" });
     const url = URL.createObjectURL(file);
     setSource(url, name, url);
@@ -225,7 +279,7 @@
     if (!button || button.dataset.sharedBound === "true") return;
     button.dataset.sharedBound = "true";
     button.addEventListener("click", () => toggle().catch((error) => {
-      console.warn("No se pudo reproducir la canciÃ³n:", error);
+      console.warn("No se pudo reproducir la canción:", error);
       button.setAttribute("aria-label", "No se pudo reproducir. Vuelve a intentarlo.");
     }));
     updateControls();
@@ -248,11 +302,20 @@
   audio.addEventListener("play", updateControls);
   audio.addEventListener("play", hideActivationPrompt);
   audio.addEventListener("pause", updateControls);
+  audio.addEventListener("timeupdate", savePosition);
+  window.addEventListener("pagehide", savePosition);
+  window.addEventListener("pagehide", rememberPlaybackState);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      savePosition();
+      rememberPlaybackState();
+    }
+  });
   window.AlexandraMusic = api;
 
   function start() {
     document.querySelectorAll("[data-shared-music]").forEach(bind);
-    init().catch((error) => console.warn("No se pudo iniciar el reproductor comÃºn:", error));
+    init().catch((error) => console.warn("No se pudo iniciar el reproductor común:", error));
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });

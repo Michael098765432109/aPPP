@@ -113,16 +113,15 @@ export default function Galeria() {
         <section className="gallery-hero" aria-labelledby="galeria-title">
           <div className="container">
             <p className="eyebrow" data-reveal>
-              Galería visual
+              Algunas imágenes
             </p>
             <h1 className="gallery-hero__title" id="galeria-title" data-reveal style={{ "--delay": 80 }}>
-              Nueve instantes,
+              Unas fotos,
               <br />
-              <em>ninguno con prisa.</em>
+              <em>para mirar un rato.</em>
             </h1>
             <p className="gallery-hero__intro" data-reveal style={{ "--delay": 150 }}>
-              Luz, noche y calma. No son recuerdos nuestros: son pausas para mirar. Toca una imagen para
-              verla de cerca, o déjate llevar por el mosaico.
+              Unas imágenes para mirar con calma. Toca cualquiera para verla más grande.
             </p>
           </div>
         </section>
@@ -198,12 +197,12 @@ export default function Galeria() {
             </div>
 
             {view.length === 0 ? (
-              <p className="gallery__empty">No hay imágenes en esta categoría. Prueba con otra.</p>
+              <p className="gallery__empty">No hay fotos en esta categoría. Elige otra.</p>
             ) : null}
 
             <div className="gallery-close">
               <p className="gallery-close__text" data-reveal>
-                A veces mirar algo bonito ya es suficiente.
+                Eso es todo por aquí. Puedes volver cuando quieras.
               </p>
               <div className="gallery-close__actions" data-reveal style={{ "--delay": 90 }}>
                 <a className="btn btn--ghost" href="musica.html">
@@ -220,7 +219,7 @@ export default function Galeria() {
         </section>
       </main>
 
-      <Footer label="Galería visual" />
+      <Footer label="Algunas imágenes" />
 
       <dialog
         className="shot-dialog"

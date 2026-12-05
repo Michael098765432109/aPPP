@@ -446,34 +446,32 @@
 
     <div class="letter-modal" id="letterPaper">
       <h3>Alexandra,</h3>
-      <p>Si estás leyendo esto, es porque sigues iluminando mis días con esa forma tan tuya de ser.</p>
-      <p>Quería escribirte algo bonito, de esos textos que la gente guarda en captura y que se ven preciosos en cualquier idioma. Pero solo me sale decirte lo de siempre: que contigo todo es más fácil. Despertar, reír, equivocarme, volver.</p>
-      <p>Gracias por las charlas largas, por tu sonrisa y por ser mi persona favorita. Un día más contigo se siente como una promesa bonita: queriéndote más que ayer.</p>
-      <p style="text-align:right; font-family:'Great Vibes', cursive; font-size:1.9rem;">— Siempre tuyo</p>
+      <p>Si estás leyendo esto, quería contarte que me acuerdo de ti y de nuestros buenos ratos.</p>
+      <p>Quería escribirte algo más elaborado, pero prefiero decirlo sencillo: me gustan nuestras charlas, las risas y los momentos tranquilos. Gracias por compartirlos conmigo.</p>
+      <p>Me gustan las charlas largas, las risas y esos ratos tranquilos. Gracias por compartirlos conmigo.</p>
+      <p style="text-align:right; font-family:'Great Vibes', cursive; font-size:1.9rem;">— Con cariño</p>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">NUESTRA CANCIÓN</div>
+    <div class="eyebrow">UNA CANCIÓN</div>
     <h2 class="script-title">Bailemos otra vez</h2>
 
     <div class="music-card">
-      <button class="play-btn" id="songToggle" type="button" data-default-track="../../assets/audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
+      <button class="play-btn" id="songToggle" type="button" data-shared-music data-default-track="../../assets/audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
       <div style="text-align:left; flex:1;">
-        <div style="font-weight:600; font-size:1.1rem;">Nuestra canción</div>
+        <div style="font-weight:600; font-size:1.1rem;" data-shared-track-name>Hasta ese entonces</div>
         <div style="font-family:'Montserrat',sans-serif; font-size:0.65rem; letter-spacing:2px; color:#e5989b; margin-bottom:8px;">PARA ALEXANDRA</div>
         <div class="progress-bar"><div class="progress-fill"></div></div>
       </div>
-      <audio id="mainSong" loop>
-        <source src="" type="audio/mpeg">
-      </audio>
+      
     </div>
 
     <div style="margin-top:60px;">
       <div class="eyebrow">Y AL FINAL SOLO QUEDA ESTO</div>
-      <h2 class="script-title" style="font-size:clamp(3.2rem, 7vw, 5rem);">Te amo,<br><span style="color:#ff2a55;">Alexandra.</span></h2>
-      <p style="font-size:1.25rem; color:#ffd6de;">Hoy, mañana, y todos los momentos bonitos que nos queden.</p>
-      <p style="margin-top:14px; font-size:0.95rem; color:#e5989b;">— Con todo mi amor ❤️ —</p>
+      <h2 class="script-title" style="font-size:clamp(3.2rem, 7vw, 5rem);">Te quiero,<br><span style="color:#ff2a55;">Alexandra.</span></h2>
+      <p style="font-size:1.25rem; color:#ffd6de;">Ojalá nos queden muchos buenos momentos por compartir.</p>
+      <p style="margin-top:14px; font-size:0.95rem; color:#e5989b;">— Con cariño ❤️ —</p>
     </div>
   </section>
 </main>
@@ -500,7 +498,6 @@
         unlocked = true;
         progress = 100;
         scanHint.textContent = "Huella reconocida ❤️ Bienvenida, Alexandra";
-        playAudio(true);
         setTimeout(() => lockScreen.classList.add('unlocked'), 900);
       }
     } else if (progress > 0) {
@@ -533,16 +530,6 @@
     document.getElementById('c-mins').textContent = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
     document.getElementById('c-secs').textContent = String(diff % 60).padStart(2, '0');
   }, 1000);
-
-  const songToggle = document.getElementById('songToggle');
-  let isPlaying = false;
-
-  function playAudio(force = false) {
-    const action = force ? window.AlexandraMusic.play() : window.AlexandraMusic.toggle();
-    action.catch(() => {});
-  }
-  songToggle.addEventListener('click', () => playAudio());
-  document.addEventListener('alexandra:music-state', (event) => { isPlaying = event.detail.playing; });
 
   const pCanvas = document.getElementById('petalsCanvas');
   const pCtx = pCanvas.getContext('2d');

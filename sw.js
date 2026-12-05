@@ -1,4 +1,4 @@
-const CACHE_VERSION = "para-alexandra-v1";
+const CACHE_VERSION = "para-alexandra-v5";
 const CACHE_NAME = `${CACHE_VERSION}-static`;
 
 const PRECACHE_URLS = [
@@ -19,6 +19,12 @@ const PRECACHE_URLS = [
   "./assets/css/hub.css",
   "./assets/js/hub.js",
   "./assets/audio/hasta-ese-entonces.mp3",
+  "./packages/audio/shared-music.js",
+  "./apps/1-arbol-alexandra/index.html",
+  "./apps/2-regalos-alexandra/index.html",
+  "./apps/3-galaxia-corazon-alexandra/index.html",
+  "./apps/4-universo-3d-alexandra/index.html",
+  "./apps/5-historia-huella-alexandra/index.html",
   "./apps/cartas/index.html",
   "./apps/cartas/assets/css/cartas.css",
   "./apps/cartas/assets/js/cartas.js",

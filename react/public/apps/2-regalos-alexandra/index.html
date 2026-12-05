@@ -286,7 +286,7 @@
       <path d="M64,66 Q70,72 76,66" fill="none" stroke="#592e3e" stroke-width="3" stroke-linecap="round"/>
     </svg>
   </div>
-  <h1 id="askTitle">Alexandra, ¿quieres ser mi persona favorita? 🥺</h1>
+  <h1 id="askTitle">Alexandra, ¿te gustaría ver lo que preparé? 🥺</h1>
   <div class="btn-group">
     <button id="yesBtn">SÍ</button>
     <button id="noBtn">NO</button>
@@ -302,8 +302,8 @@
       <path d="M98,42 C90,32 76,42 98,62 C120,42 106,32 98,42 Z" fill="#ff4d6d"/>
     </svg>
   </div>
-  <h1>Sabía que dirías que sí, Alexandra 💕</h1>
-  <p>Elige cada regalito que preparé para ti:</p>
+  <h1>Qué bueno que estés aquí, Alexandra 💕</h1>
+  <p>Mira lo que te apetezca:</p>
 
   <div class="gifts-grid">
     <div class="gift-card" onclick="openGift(1)">
@@ -322,11 +322,11 @@
 </div>
 
 <div class="screen" id="screen-gift1">
-  <h1>Recuerdos capturados contigo 📸</h1>
+  <h1>Unos recuerdos bonitos 📸</h1>
   <div class="polaroid-layout">
     <div class="polaroid">
       <div class="photo-slot">🌸</div>
-      <p>Tu sonrisa hermosa</p>
+      <p>Una sonrisa tuya</p>
     </div>
     <div class="polaroid">
       <div class="photo-slot">✨</div>
@@ -334,21 +334,21 @@
     </div>
     <div class="polaroid">
       <div class="photo-slot">💖</div>
-      <p>Por siempre tú</p>
+      <p>Con cariño, para ti</p>
     </div>
   </div>
   <button class="back-btn" onclick="backToGifts()">Volver a los regalos</button>
 </div>
 
 <div class="screen" id="screen-gift2">
-  <h1>Una canción que me recuerda a nosotros 🎶</h1>
+  <h1>Una canción que me hace pensar en ti 🎶</h1>
   <div class="player-box">
-    <div class="vinyl" id="vinylDisc">
+    <div class="vinyl" id="vinylDisc" data-vinyl>
       <div class="vinyl-label">ALEXANDRA</div>
     </div>
     <div class="track-info">
-      <h3 style="color:#c9184a;">Nuestra Melodía</h3>
-      <p style="font-size:0.9rem; margin-top:4px;">Dedicada especialmente para Alexandra</p>
+      <h3 style="color:#c9184a;">La canción</h3>
+      <p style="font-size:0.9rem; margin-top:4px;" data-shared-track-name>Hasta ese entonces</p>
     <button class="play-circle" id="vinylPlayBtn" data-shared-music data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
     </div>
   </div>
@@ -358,28 +358,30 @@
 <div class="screen" id="screen-gift3">
   <div class="letter-paper">
     <h2>Querida Alexandra,</h2>
-    <p>Hoy solo quiero que sepas lo agradecido que estoy de tenerte en mi vida. Desde el momento en que llegaste, todo se llenó de más color, calma y sentido. Haces que los días normales se sientan especiales simplemente con estar ahí.</p>
-    <p>Estar contigo se siente como estar en casa. En los momentos tranquilos y en las risas, en las charlas largas y en el silencio, siempre encuentro paz en ti. Y sin importar lo que pase mañana, hay algo que nunca cambiará: lo mucho que te quiero.</p>
-    <div class="letter-sign">Por siempre tuyo ❤️</div>
+    <p>Quería decirte que agradezco mucho los ratos que hemos compartido. Tienes una forma muy tuya de hacer que un día cualquiera se sienta distinto.</p>
+    <p>Me gustan las charlas, las risas y hasta esos ratos tranquilos sin mucho que decir. Te tengo mucho cariño, y quería que lo supieras.</p>
+    <div class="letter-sign">Con cariño ❤️</div>
   </div>
   <button class="back-btn" onclick="backToGifts()">Volver a los regalos</button>
 </div>
 
 <div class="mini-player">
   <button id="miniBtn" data-shared-music data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
-  <span>Música para Alexandra</span>
-  <audio id="songAudio" loop>
-    <source src="" type="audio/mpeg">
-  </audio>
+  <span>La canción sigue sonando</span>
+  
 </div>
 
 <script>
+  document.addEventListener('alexandra:music-state', (event) => {
+    document.querySelector('[data-vinyl]')?.classList.toggle('spinning', event.detail.playing);
+  });
+
   const phrases = [
-    "Espera... ¿estás segura, Alexandra? 🥺",
-    "Nah, ese botón no es el correcto...",
-    "Ponte seria por favor 😭",
-    "Okay ya estás jugando conmigo...",
-    "¡Ya dale al botón verde, Alexandra! ❤️"
+    "¿Segura? Todavía hay más por aquí, Alexandra.",
+    "Ups, parece que no era ese botón.",
+    "¿Me das otra oportunidad? 😅",
+    "Creo que estamos jugando con el botón 😄",
+    "Si quieres, prueba con el botón verde ❤️"
   ];
   let noCount = 0;
   const yesBtn = document.getElementById('yesBtn');
@@ -397,7 +399,7 @@
 
   yesBtn.addEventListener('click', () => {
     showScreen('screen-gifts');
-    window.AlexandraMusic.play().catch(() => {});
+
   });
 
   function showScreen(id) {
@@ -412,42 +414,6 @@
   function backToGifts() {
     showScreen('screen-gifts');
   }
-
-  const audio = document.getElementById('songAudio');
-  const vinylDisc = document.getElementById('vinylDisc');
-  const vinylPlayBtn = document.getElementById('vinylPlayBtn');
-  const miniBtn = document.getElementById('miniBtn');
-  let playing = false;
-  let synthTimer = null;
-
-  function startFallbackMusic() {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const melody = [392.00, 440.00, 493.88, 523.25, 493.88, 440.00, 392.00];
-    let step = 0;
-    synthTimer = setInterval(() => {
-      if (!playing) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = melody[step % melody.length];
-      gain.gain.setValueAtTime(0.035, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1.1);
-      step++;
-    }, 750);
-  }
-
-  function toggleAudio(force = false) {
-    const action = force ? window.AlexandraMusic.play() : window.AlexandraMusic.toggle();
-    action.catch(() => {});
-  }
-  document.addEventListener('alexandra:music-state', (event) => {
-    playing = event.detail.playing;
-    vinylDisc.classList.toggle('spinning', playing);
-  });
   </script>
 <script src="../../packages/audio/shared-music.js"></script>
 </body>

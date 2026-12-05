@@ -133,12 +133,10 @@ export default function Cartas() {
             <h1 className="app-hero__title" id="cartas-title" data-reveal style={{ "--delay": 80 }}>
               {letters.length} cartas,
               <br />
-              <em>y un cariño sin prisa.</em>
+              <em>y algo que quería contarte.</em>
             </h1>
             <p className="app-hero__intro" data-reveal style={{ "--delay": 160 }}>
-              Escribí esto despacio, pensando en ti. Puedes abrirlas en orden, saltarte alguna o volver
-              otro día. También encontrarás pequeñas notas sobre el cariño que quiero cuidar. Nada aquí
-              espera una respuesta.
+              Escribí estas cartas pensando en ti. Léelas en orden, salta alguna o vuelve otro día. Como prefieras.
             </p>
             <p className="app-hero__hint" data-reveal style={{ "--delay": 220 }}>
               <svg
@@ -186,12 +184,9 @@ export default function Cartas() {
             <div className="love-notes__heading">
               <p className="eyebrow" data-reveal>Pequeñas cosas que quería decirte</p>
               <h2 className="section-title" id="love-notes-title" data-reveal>
-                El cariño también vive en lo sencillo.
+                Unas ideas pequeñas sobre el cariño de todos los días.
               </h2>
-              <p className="section-sub" data-reveal style={{ "--delay": 90 }}>
-                No son recuerdos inventados ni promesas grandiosas; son formas de nombrar el cuidado que
-                me gustaría ofrecerte.
-              </p>
+              <p className="section-sub" data-reveal style={{ "--delay": 90 }}>Algunas formas sencillas de cuidar el cariño.</p>
             </div>
             <div className="love-notes__grid">
               {romanticNotes.map((note, index) => (
@@ -209,7 +204,7 @@ export default function Cartas() {
           <div className="container love-lines__inner">
             <p className="eyebrow" data-reveal>Unas líneas para guardar</p>
             <h2 className="love-lines__title" id="love-lines-title" data-reveal>
-              A veces, querer es dejar que el otro respire.
+              Querer también es saber dar espacio.
             </h2>
             <ul className="love-lines__list">
               {loveLines.map((line, index) => (
@@ -224,36 +219,36 @@ export default function Cartas() {
             <div className="love-notes__heading">
               <p className="eyebrow" data-reveal>Más rincones para descubrir</p>
               <h2 className="section-title" id="extra-experiences-title" data-reveal>
-                Pequeñas experiencias hechas para ti.
+                Si quieres, puedes mirar estos rincones.
               </h2>
               <p className="section-sub" data-reveal style={{ "--delay": 90 }}>
-                Puedes entrar a cualquiera y volver aquí cuando quieras. Cada rincón tiene su propio ritmo.
+                Hay otras ideas por aquí; mira la que más te guste.
               </p>
             </div>
             <nav className="extra-experiences__grid" aria-label="Experiencias románticas para Alexandra">
               <a className="extra-experience" href="apps/1-arbol-alexandra/index.html" data-reveal>
                 <span className="extra-experience__icon" aria-hidden="true">🌳</span>
-                <span><strong>Un árbol de amor</strong><small>Un corazón que florece y una dedicatoria.</small></span>
+                <span><strong>Un árbol para ti</strong><small>Un árbol y unas palabras para ti.</small></span>
                 <span className="extra-experience__arrow" aria-hidden="true">↗</span>
               </a>
               <a className="extra-experience" href="apps/2-regalos-alexandra/index.html" data-reveal style={{ "--delay": 60 }}>
                 <span className="extra-experience__icon" aria-hidden="true">🎁</span>
-                <span><strong>Regalitos para ti</strong><small>Recuerdos, una melodía y una carta.</small></span>
+                <span><strong>Regalitos para ti</strong><small>Unas sorpresas, música y una carta.</small></span>
                 <span className="extra-experience__arrow" aria-hidden="true">↗</span>
               </a>
               <a className="extra-experience" href="apps/3-galaxia-corazon-alexandra/index.html" data-reveal style={{ "--delay": 120 }}>
                 <span className="extra-experience__icon" aria-hidden="true">💗</span>
-                <span><strong>Galaxia corazón</strong><small>Una pausa bajo un cielo lleno de estrellas.</small></span>
+                <span><strong>Galaxia corazón</strong><small>Un cielo estrellado para mirar un rato.</small></span>
                 <span className="extra-experience__arrow" aria-hidden="true">↗</span>
               </a>
               <a className="extra-experience" href="apps/4-universo-3d-alexandra/index.html" data-reveal style={{ "--delay": 180 }}>
                 <span className="extra-experience__icon" aria-hidden="true">🌌</span>
-                <span><strong>Nuestro universo</strong><small>Explora un pequeño universo interactivo.</small></span>
+                <span><strong>Nuestro universo</strong><small>Puedes curiosear este pequeño universo.</small></span>
                 <span className="extra-experience__arrow" aria-hidden="true">↗</span>
               </a>
               <a className="extra-experience" href="apps/5-historia-huella-alexandra/index.html" data-reveal style={{ "--delay": 240 }}>
                 <span className="extra-experience__icon" aria-hidden="true">✨</span>
-                <span><strong>Una historia para ti</strong><small>Un recorrido de momentos y palabras.</small></span>
+                <span><strong>Una historia para ti</strong><small>Unos momentos y palabras que quería compartir.</small></span>
                 <span className="extra-experience__arrow" aria-hidden="true">↗</span>
               </a>
             </nav>
@@ -263,13 +258,13 @@ export default function Cartas() {
         <section className="cartas-note" aria-labelledby="cartas-note-title">
           <div className="container cartas-note__inner">
             <p className="cartas-note__quote" data-reveal>
-              El cariño sincero también sabe dar espacio.
+              Querer también es saber dar espacio.
             </p>
             <p className="cartas-note__text" data-reveal style={{ "--delay": 90 }}>
               <span id="cartas-note-title">
-                Cuando termines, puedes quedarte un rato en silencio o seguir con la música.
+                Cuando termines, puedes quedarte un rato en silencio o poner música.
               </span>{" "}
-              Nada de esto es una prueba que tengas que aprobar.
+              No tienes que responder nada.
             </p>
             <div className="cartas-note__actions" data-reveal style={{ "--delay": 160 }}>
               <a className="btn btn--ghost" href="index.html">

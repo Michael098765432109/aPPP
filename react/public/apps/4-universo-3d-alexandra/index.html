@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -135,31 +135,29 @@
 </head>
 <body>
 
-<a class="extras-back" href="../../cartas.html">â† Volver a Cartas</a>
+<a class="extras-back" href="../../cartas.html">← Volver a las cartas</a>
 
 <div id="intro-overlay">
-  <div style="font-size:3.5rem; margin-bottom:12px;">ðŸ°ðŸ’—</div>
-  <h1>Una Galaxia de<br>Amor para Alexandra</h1>
-  <div class="intro-sub">Hecha solo para ti, mi vida</div>
-  <button class="enter-btn" id="enterBtn">ENTRAR A NUESTRO UNIVERSO</button>
+  <div style="font-size:3.5rem; margin-bottom:12px;" aria-hidden="true">🌌</div>
+  <h1>Un pequeño universo<br>para Alexandra</h1>
+  <div class="intro-sub">Puedes mirar por aquí un rato</div>
+  <button class="enter-btn" id="enterBtn">Entrar</button>
 </div>
 
 <div class="music-hud">
-  <button id="toggleMusicBtn" type="button" data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canciÃ³n"><span data-music-glyph aria-hidden="true">â–¶</span></button>
-  <span>Universo Alexandra</span>
-  <audio id="universeAudio" loop>
-    <source src="" type="audio/mpeg">
-  </audio>
+  <button id="toggleMusicBtn" type="button" data-shared-music data-default-track="../../audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir canción"><span data-music-glyph aria-hidden="true">▶</span></button>
+  <span>El universo de Alexandra</span>
+  
 </div>
 
 <canvas id="scene"></canvas>
 
 <div id="modal-card">
   <div class="modal-box">
-    <span class="modal-emoji" id="modalEmoji">ðŸ’–</span>
-    <h2 id="modalTitle">Amor de mi Vida</h2>
-    <p id="modalText">Cuanto mÃ¡s tiempo estamos juntos, mÃ¡s te amo.</p>
-    <button class="modal-back" onclick="closeModal()">VOLVER â¤ï¸</button>
+    <span class="modal-emoji" id="modalEmoji" aria-hidden="true">✨</span>
+    <h2 id="modalTitle">Un recuerdo bonito</h2>
+    <p id="modalText">Qué bueno haber compartido tantos momentos contigo.</p>
+    <button class="modal-back" onclick="closeModal()">Volver</button>
   </div>
 </div>
 
@@ -176,40 +174,40 @@
 
   const cardsData = [
     {
-      label: "AMOR DE MI VIDA",
-      emoji: "ðŸ’‘",
-      title: "Amor de mi Vida",
-      text: "Alexandra, cuanto mÃ¡s tiempo estamos juntos, mÃ¡s te amo y mÃ¡s seguro estoy de que eres tÃº."
+      label: "UN RECUERDO BONITO",
+      emoji: "✨",
+      title: "Un recuerdo bonito",
+      text: "Alexandra, me alegra haber compartido contigo tantos momentos. Te tengo mucho cariño."
     },
     {
       label: "PARA TI",
-      emoji: "ðŸ¶ðŸ’•",
+      emoji: "✨",
       title: "Para ti, Alexandra",
-      text: "Para ti, que haces latir mi corazÃ³n de una forma Ãºnica. En cada recuerdo y en cada latido, estÃ¡s tÃº."
+      text: "Me alegra compartir contigo los ratos buenos y también los días comunes."
     },
     {
-      label: "PARA SIEMPRE",
-      emoji: "âœ¨â¤ï¸",
-      title: "Para Siempre",
-      text: "No me importa cuÃ¡ntas vidas tenga que vivir, en cada una de ellas te elegirÃ­a a ti. Para siempre y un dÃ­a mÃ¡s."
+      label: "GRACIAS POR ESTAR",
+      emoji: "✨",
+      title: "Gracias por estar",
+      text: "Si la vida nos vuelve a cruzar, ojalá podamos cuidarnos un poco mejor."
     },
     {
-      label: "ERES MAGIA",
-      emoji: "ðŸª„ðŸŒ¸",
-      title: "Eres Magia Pura",
-      text: "Tienes la capacidad de iluminar hasta mi dÃ­a mÃ¡s gris con una sola palabra o una sonrisa tuya."
+      label: "UN DÍA BONITO",
+      emoji: "✨",
+      title: "Un día bonito",
+      text: "Me gusta tu forma de alegrar incluso los días más comunes."
     },
     {
-      label: "MI AMOR ETERNO âˆž",
-      emoji: "â™¾ï¸ðŸ’—",
-      title: "Mi Amor Eterno",
-      text: "Este universo entero se queda pequeÃ±o comparado con todo lo que siento por ti, Alexandra."
+      label: "UN RECUERDO MÁS",
+      emoji: "✨",
+      title: "Algunas palabras",
+      text: "Quería guardar aquí algunas de las cosas que a veces no digo en voz alta."
     },
     {
-      label: "TE ADORO",
-      emoji: "ðŸŒ¹ðŸ¥°",
-      title: "Te Adoro",
-      text: "Gracias por existir y por permitirme quererte tanto cada dÃ­a."
+      label: "CON CARIÑO",
+      emoji: "✨",
+      title: "Con cariño",
+      text: "Gracias por los buenos ratos y por ser como eres."
     }
   ];
 
@@ -331,21 +329,8 @@
     document.getElementById('modal-card').classList.remove('open');
   }
 
-  const audio = document.getElementById('universeAudio');
-  const toggleMusicBtn = document.getElementById('toggleMusicBtn');
-  let isPlaying = false;
-  let synthLoop = null;
-
-  function toggleMusic(force = false) {
-    const action = force ? window.AlexandraMusic.play() : window.AlexandraMusic.toggle();
-    action.catch(() => {});
-  }
-
-  toggleMusicBtn.addEventListener('click', () => window.AlexandraMusic.toggle().catch(() => {}));
-
   document.getElementById('enterBtn').addEventListener('click', () => {
     warpSpeed = 0.25;
-    toggleMusic(true);
     const overlay = document.getElementById('intro-overlay');
     overlay.style.opacity = '0';
     setTimeout(() => overlay.style.display = 'none', 800);
