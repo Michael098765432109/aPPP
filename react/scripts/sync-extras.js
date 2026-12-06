@@ -8,14 +8,10 @@ const source = resolve(project, "apps");
 const target = resolve(here, "../public/apps");
 const audioSource = resolve(project, "assets/audio/hasta-ese-entonces.mp3");
 const audioTarget = resolve(here, "../public/audio/hasta-ese-entonces.mp3");
-const sharedMusicSource = resolve(project, "packages/audio/shared-music.js");
-const sharedMusicTarget = resolve(here, "../public/packages/audio/shared-music.js");
 
 await mkdir(target, { recursive: true });
 await mkdir(dirname(audioTarget), { recursive: true });
-await mkdir(dirname(sharedMusicTarget), { recursive: true });
 await cp(audioSource, audioTarget, { force: true });
-await cp(sharedMusicSource, sharedMusicTarget, { force: true });
 
 for (const name of [
   "romantic-extras.css",
@@ -40,7 +36,16 @@ for (const name of [
   let synchronizedHtml = html
     .replaceAll("../cartas/index.html", "../../cartas.html")
     .replaceAll("../../assets/audio/hasta-ese-entonces.mp3", "../../audio/hasta-ese-entonces.mp3")
+    .replace(/<script\b[^>]*src=["'][^"']*packages\/audio\/shared-music\.js["'][^>]*>\s*<\/script>/gi, '<script src="/assets-music.js"></script>')
+    .replace(/data-default-track="[^"]*"/g, 'data-default-track="/audio/hasta-ese-entonces.mp3"')
     .replaceAll("../../assets/img/", "/img/");
+  const musicScript = '<script src="/assets-music.js"></script>';
+  if (!synchronizedHtml.includes(musicScript)) {
+    synchronizedHtml = synchronizedHtml.replace(
+      /<\/body>/i,
+      `  ${musicScript}\n</body>`
+    );
+  }
   const registrationScript = '<script src="/assets-register-sw.js"></script>';
   if (!synchronizedHtml.includes(registrationScript)) {
     synchronizedHtml = synchronizedHtml.replace(

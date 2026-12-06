@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { MoonIcon, SunIcon } from "./Icons.jsx";
-import "../../../packages/audio/shared-music.js";
-import defaultTrackUrl from "../../../assets/audio/hasta-ese-entonces.mp3?url";
 
 function SharedMusicToggle() {
   const [playing, setPlaying] = useState(false);
-  const buttonRef = useRef(null);
 
   useEffect(() => {
     const player = window.AlexandraMusic;
+    if (!player) return undefined;
     const onState = (event) => setPlaying(event.detail.playing);
     document.addEventListener("alexandra:music-state", onState);
-    player.init(defaultTrackUrl).then(() => player.bind(buttonRef.current));
+    setPlaying(player.isPlaying());
     return () => document.removeEventListener("alexandra:music-state", onState);
   }, []);
 
@@ -19,11 +17,9 @@ function SharedMusicToggle() {
     <button
       className={`icon-btn${playing ? " is-playing" : ""}`}
       type="button"
-      ref={buttonRef}
       data-shared-music
-      data-default-track={defaultTrackUrl}
       aria-pressed={playing}
-        aria-label={playing ? "Pausar canción" : "Reproducir canción"}
+      aria-label={`${playing ? "Pausar" : "Reproducir"} música de fondo`}
     >
       <span className="sound-bars" aria-hidden="true">
         <span></span>

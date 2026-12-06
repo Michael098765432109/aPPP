@@ -83,7 +83,7 @@ export default function Musica() {
 
   useEffect(() => {
     let active = true;
-    window.AlexandraMusic.init().then((player) => {
+    window.AlexandraMusicReady.then(() => window.AlexandraMusic.init()).then((player) => {
       if (!active) return;
       fileElRef.current = player.audio;
       setPlaying(player.isPlaying());
