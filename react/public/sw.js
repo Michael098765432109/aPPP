@@ -1,5 +1,5 @@
 // Sube esta versión manualmente cada vez que publiques cambios.
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = `para-alexandra-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [

@@ -39,7 +39,8 @@ for (const name of [
   const html = await readFile(page, "utf8");
   let synchronizedHtml = html
     .replaceAll("../cartas/index.html", "../../cartas.html")
-    .replaceAll("../../assets/audio/hasta-ese-entonces.mp3", "../../audio/hasta-ese-entonces.mp3");
+    .replaceAll("../../assets/audio/hasta-ese-entonces.mp3", "../../audio/hasta-ese-entonces.mp3")
+    .replaceAll("../../assets/img/", "/img/");
   const registrationScript = '<script src="/assets-register-sw.js"></script>';
   if (!synchronizedHtml.includes(registrationScript)) {
     synchronizedHtml = synchronizedHtml.replace(

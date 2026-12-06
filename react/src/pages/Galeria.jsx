@@ -11,7 +11,7 @@ import {
   ExpandIcon
 } from "../components/Icons.jsx";
 
-const IMG_BASE = `${import.meta.env.BASE_URL}img/`;
+const IMG_BASE = "/img/";
 
 const SIZES = {
   "01-luz-atardecer.jpg": [1400, 1050],
