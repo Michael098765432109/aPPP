@@ -1,5 +1,5 @@
 /**
- * Cartas para Alexandra. El contenido se comparte entre la página estática y React.
+ * Cartas para mi cachetona. El contenido se comparte entre la página estática y React.
  * Cada carta: id, number, seal, kicker, title, minutes, paragraphs[] y ps opcional.
  */
 export const letters = [
@@ -11,7 +11,7 @@ export const letters = [
     title: "Lo siento.",
     minutes: 4,
     paragraphs: [
-      "Alexandra, quería empezar por aquí porque hay cosas que no deberían esconderse detrás de frases bonitas. Lo siento. Siento las veces en que mis palabras o mis silencios te hicieron sentir sola, incluso cuando yo estaba cerca. Siento no haber entendido a tiempo lo que necesitabas y haber respondido desde el orgullo cuando lo que hacía falta era escucharte.",
+      "mi cachetona, quería empezar por aquí porque hay cosas que no deberían esconderse detrás de frases bonitas. Lo siento. Siento las veces en que mis palabras o mis silencios te hicieron sentir sola, incluso cuando yo estaba cerca. Siento no haber entendido a tiempo lo que necesitabas y haber respondido desde el orgullo cuando lo que hacía falta era escucharte.",
       "No quiero convertir esta disculpa en una explicación sobre mí. Lo que tú sentiste merece espacio por sí mismo. Tal vez hubo momentos en los que intenté defender mis intenciones antes de reconocer el efecto que tuvieron mis actos. Hoy entiendo que querer a alguien también significa hacerse responsable del dolor que uno causa, sin pedirle a esa persona que lo suavice para que resulte más fácil de aceptar.",
       "No espero que estas líneas reparen lo que pasó ni que una carta cambie de golpe lo que sientes. Una disculpa sincera no puede exigirte confianza, perdón ni una respuesta. Solo puedo ofrecerte honestidad: reconozco que pude hacerlo mejor y quiero aprender a hacerlo mejor, con acciones que se sostengan cuando pase el momento de escribir.",
       "Si alguna vez hablamos de esto, quiero escucharte sin preparar mi defensa mientras me cuentas tu versión. Quiero poder quedarme en la conversación, aunque sea incómoda, y entender antes de responder. Y si ahora no quieres hablar, también voy a respetar ese límite. Tu tranquilidad no es el precio de mi alivio.",
@@ -33,7 +33,7 @@ export const letters = [
       "Cuando pienso en ti, no quiero reducirte a lo que significas para mí. Eres mucho más que un lugar en mi historia: eres una persona completa, con tus propios sueños, tus días buenos y los que cuestan, tus ideas, tus límites y esa manera tuya de mirar el mundo que merece ser querida sin condiciones.",
       "Admiro tu sensibilidad, esa capacidad de notar lo que a veces otros pasan por alto. Admiro la fuerza que aparece en ti incluso cuando estás cansada, y la forma en que sigues siendo tú en medio de todo lo que la vida te pide. No tienes que estar bien todo el tiempo para ser valiosa; no tienes que cuidar de todos para merecer que también te cuiden.",
       "Me gusta imaginar que, cuando te sientes libre de ser tú misma, aparece esa luz que no necesita llamar la atención para cambiar el ambiente. Me gusta tu manera de pensar, lo que defiendes y hasta las pequeñas cosas que hacen que tu forma de estar sea solo tuya. Y me gusta saber que ninguna de esas cualidades me pertenece: son tuyas, existían antes de mí y seguirán siendo tuyas elijas lo que elijas.",
-      "A veces uno cree que amar es decirle a alguien cuánto lo necesita. Yo quiero aprender a decirte algo mejor: cuánto te respeto. No eres una respuesta a mis vacíos ni una recompensa que deba ganarme. Eres Alexandra, y eso basta para que merezcas ternura, consideración y un amor que no te pida hacerte más pequeña.",
+      "A veces uno cree que amar es decirle a alguien cuánto lo necesita. Yo quiero aprender a decirte algo mejor: cuánto te respeto. No eres una respuesta a mis vacíos ni una recompensa que deba ganarme. Eres mi cachetona, y eso basta para que merezcas ternura, consideración y un amor que no te pida hacerte más pequeña.",
       "Si alguna vez mis acciones te hicieron sentir lo contrario, lo lamento. Quiero que lo bueno que veo en ti no se quede en un cumplido bonito, sino que se note en cómo te escucho, cómo cuido tus límites y cómo celebro que tengas una vida que también es solo tuya.",
       "Admiro también que puedas ser muchas cosas a la vez. Puedes ser fuerte y necesitar descanso; puedes saber exactamente lo que quieres y aun así cambiar de opinión; puedes tener días luminosos y otros en los que apenas te alcance la energía. No tienes que escoger una sola versión de ti para que te quieran bien.",
       "Me gustaría que nunca sintieras que tienes que actuar de cierta manera para hacerme feliz. No quiero que escondas tus dudas, tu carácter, tus silencios ni tus sueños para caber en una idea que yo haya construido. El amor que vale la pena tiene espacio para que el otro siga creciendo, incluso cuando ese crecimiento lo lleva por caminos que uno no esperaba.",
@@ -79,7 +79,7 @@ export const letters = [
       "En los días comunes hay un romanticismo que me conmueve más que cualquier gesto perfecto: preparar un espacio para escucharse, acordarse de preguntar por algo importante, notar cuándo el otro necesita compañía y cuándo necesita una tarde para sí. Son maneras silenciosas de decir «tu mundo me importa».",
       "Me gustaría que el amor no nos obligara a estar de acuerdo en todo ni a entretenernos todo el tiempo. Que pudiéramos compartir una mesa y también tener intereses propios; apoyarnos sin confundir cercanía con vigilancia; sentirnos elegidos sin tener que pedir pruebas cada día.",
       "Pienso en la ternura de ofrecer algo sin llevar una cuenta. Dar atención porque quiero estar presente, no para cobrarla después. Hacer espacio para tus planes aunque no sean los míos. Aplaudirte cuando algo te sale bien sin convertir tu alegría en una competencia.",
-      "Si alguna vez tenemos otro día sencillo juntos, me gustaría habitarlo de verdad. Dejar el teléfono a un lado, escuchar lo que me cuentas, compartir el silencio sin pensar que algo va mal. Y al terminar, agradecer que existió, sin exigirle al momento que prometa todos los que vendrán.",
+      "Si alguna vez tenemos otro día sencillo juntos, me gustaría habitarlo de verdad. Dejar el teléfono a un lado, escuchar lo que me cuentas, compartir el silencio sin pensar que algo va mal. Y al terminar, agradecer que existió, sin convertir ese instante en una obligación para el futuro.",
       "Pero estos deseos no son un contrato para el futuro. No te escribo para que aceptes una escena imaginada. Te los cuento porque me ayudan a entender qué clase de cariño quiero aprender a ofrecer: uno que haga más liviano el día del otro, no más complicado."
     ],
     ps: "A veces el gesto más romántico es hacerle espacio a la tranquilidad de la persona que quieres."
@@ -100,9 +100,9 @@ export const letters = [
       "Deseo que no tengas que escoger entre ser querida y ser libre. Que alguien pueda acercarse a ti con ternura sin intentar decidir por ti; que respete tus tiempos y no te pida explicaciones para cada límite. El cariño debería hacerte sentir acompañada, no observada ni en deuda.",
       "Deseo que te pasen cosas que te sorprendan para bien. Que un proyecto que te ilusiona dé un paso adelante, que una preocupación encuentre salida, que una tarde cualquiera se convierta en una de esas que recuerdas porque te sentiste en paz. Y cuando la vida se complique, deseo que no tengas que atravesarla sola.",
       "Deseo que te sigas permitiendo cambiar. Que puedas querer algo hoy y descubrir mañana que necesitas otra cosa. Que no te dé vergüenza empezar de nuevo, hacer preguntas, pedir ayuda o descansar. Tu vida no necesita parecerse a la expectativa de nadie para ser una vida hermosa.",
-      "No escribo estos deseos para ocupar un lugar en ellos. Los escribo porque te quiero y porque querer también es esperar que a alguien le vaya bien aunque el camino que le haga bien no pase por uno. Si alguna vez coinciden nuestros caminos, que sea desde la libertad de los dos; si no, seguiré deseándote cosas buenas."
+      "No escribo estos deseos para ocupar un lugar en ellos. Los escribo porque te amo y porque querer también es esperar que a alguien le vaya bien aunque el camino que le haga bien no pase por uno. Si alguna vez coinciden nuestros caminos, que sea desde la libertad de los dos; si no, seguiré deseándote cosas buenas."
     ],
-    ps: "Que te vaya bonito, Alexandra. Lo deseo con sinceridad, estés cerca o lejos de mí."
+    ps: "Que te vaya bonito, mi cachetona. Lo deseo con sinceridad, estés cerca o lejos de mí."
   },
   {
     id: "sin-presion",
@@ -116,7 +116,7 @@ export const letters = [
       "Si necesitas tiempo, tómalo. Si necesitas distancia, la voy a respetar. Si prefieres no responder, no voy a convertir tu silencio en una deuda. Y si algún día quieres conversar, me gustaría hacerlo con honestidad, paciencia y la disposición de escuchar también las cosas que quizá me cueste oír.",
       "No voy a prometer que todo será fácil ni pedirte que olvides lo que pasó. Solo puedo decirte que lo siento, que te tengo cariño y que estoy dispuesto a hacer mi parte para actuar de una manera más consciente. Lo que decidas después te pertenece por completo.",
       "Gracias por regalarle unos minutos a estas palabras. Gracias por todo lo que eres, incluso por las partes de ti que no llegué a comprender bien. Ojalá estas cartas te hayan dejado al menos una cosa bonita: la certeza de que mereces respeto, libertad y un amor que sepa cuidar sin apretar.",
-      "Con cariño, Alexandra. Sin apuro. Sin exigencias. Y con el deseo sincero de que estés bien.",
+      "Con cariño, mi cachetona. Sin apuro. Sin exigencias. Y con el deseo sincero de que estés bien.",
       "Me gustaría que al cerrar esta página te quedara claro que no tienes una tarea pendiente conmigo. No tienes que escribir una respuesta, explicar por qué la leíste o decirme qué parte te gustó. Puedes quedarte con lo que te haga bien y dejar ir lo demás.",
       "Si alguna de estas palabras te incomodó, no tienes que protegerme de eso. Y si alguna te hizo sonreír, tampoco tienes que contarme. Tu experiencia es tuya; no la convierto en una señal que deba interpretar.",
       "Tal vez estas cartas no son perfectas. Las escribí desde lo que sé hoy, y sé que todavía tengo mucho que aprender. Pero hay algo que sí quería dejar sin ambigüedades: no deseo que el cariño te quite libertad. Deseo que, si lo recibes, se sienta como un espacio seguro donde puedes respirar y seguir siendo tú.",

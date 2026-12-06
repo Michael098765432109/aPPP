@@ -225,7 +225,7 @@ export default function Cartas() {
                 Hay otras ideas por aquí; mira la que más te guste.
               </p>
             </div>
-            <nav className="extra-experiences__grid" aria-label="Experiencias románticas para Alexandra">
+            <nav className="extra-experiences__grid" aria-label="Experiencias románticas para mi cahetona">
               <a className="extra-experience" href="apps/1-arbol-alexandra/index.html" data-reveal>
                 <span className="extra-experience__icon" aria-hidden="true">🌳</span>
                 <span><strong>Un árbol para ti</strong><small>Un árbol y unas palabras para ti.</small></span>
@@ -315,7 +315,7 @@ export default function Cartas() {
                   {letter.title}
                 </h2>
                 <p className="letter__meta">
-                  {letter.minutes} min de lectura · Para Alexandra
+                  {letter.minutes} min de lectura · Para mi cielito
                 </p>
                 <h3 className="letter__section-title">{letter.kicker}</h3>
                 <div className="letter__body">

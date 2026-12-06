@@ -104,7 +104,7 @@ function fillLetter(index) {
 
   kickerEl.textContent = letter.kicker;
   titleEl.textContent = letter.title;
-  metaEl.textContent = `${letter.minutes} min de lectura · Para Alexandra`;
+  metaEl.textContent = `${letter.minutes} min de lectura · Para mi cachetona`;
   const count = String(letters.length).padStart(2, "0");
   countEl.textContent = `Carta ${letter.number} / ${count}`;
 

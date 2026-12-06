@@ -44,10 +44,10 @@ export default function AppHeader({ theme, onToggleTheme, back = true, floating 
         <a
           className="brand"
           href="index.html"
-          aria-label={back ? "Volver a Para Alexandra" : "Para Alexandra, inicio"}
+          aria-label={back ? "Volver a Para mi cahetona" : "Para mi cielito, inicio"}
         >
-          <img className="brand__logo" src="./logo.png" alt="Logo de Para Alexandra" width="36" height="36" />
-          <span className="brand__text">Para Alexandra</span>
+          <img className="brand__logo" src="./logo.png" alt="Logo de Para mi cahetona" width="36" height="36" />
+          <span className="brand__text">Para mi cielito</span>
         </a>
         <div className="header-actions">
           <SharedMusicToggle />

@@ -1,24 +1,24 @@
 // Sube esta versión manualmente cada vez que publiques cambios.
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `para-alexandra-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './cartas.html',
-  './galeria.html',
-  './musica.html',
-  './manifest.webmanifest',
   './sw.js',
+  './assets-register-sw.js',
   './favicon.ico',
   './logo.png',
+  './manifest.webmanifest',
+  './audio/hasta-ese-entonces.mp3',
+  './packages/audio/shared-music.js',
   './icons/favicon-16.png',
   './icons/favicon-32.png',
   './icons/apple-touch-icon.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
   './icons/icon-192-maskable.png',
+  './icons/icon-192.png',
   './icons/icon-512-maskable.png',
+  './icons/icon-512.png',
   './img/01-luz-atardecer.jpg',
   './img/02-luz-hora-dorada.jpg',
   './img/03-calma-playa.jpg',
@@ -28,8 +28,13 @@ const PRECACHE_URLS = [
   './img/07-noche-luces.jpg',
   './img/08-detalle-flor.jpg',
   './img/09-calma-oceano.jpg',
-  './audio/hasta-ese-entonces.mp3',
-  './packages/audio/shared-music.js',
+  './img/aquella_tarde.jpeg',
+  './img/con_cariño_para_ti.jpeg',
+  './img/esa_tarde.jpeg',
+  './img/la_primera_vez.jpeg',
+  './img/momentos_juntos.jpeg',
+  './img/tus_ojos.jpeg',
+  './img/una_sonrisa_tuya.jpeg',
   './apps/tokens.css',
   './apps/base.css',
   './apps/cartas.css',
@@ -57,6 +62,12 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then((clients) => {
+        clients.forEach((client) => {
+          client.postMessage({ type: 'ALEXANDRA_SW_ACTIVATED', version: CACHE_VERSION });
+        });
+      })
   );
 });
 
@@ -68,18 +79,32 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+          if (response.ok) {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()))
+            );
+          }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match('./index.html')))
+        .catch(async () =>
+          (await caches.match(request, { cacheName: CACHE_NAME })) ||
+          (await caches.match('./index.html', { cacheName: CACHE_NAME }))
+        )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
-      return response;
-    }))
+    caches.match(request, { cacheName: CACHE_NAME }).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response.ok) {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()))
+          );
+        }
+        return response;
+      });
+    })
   );
 });

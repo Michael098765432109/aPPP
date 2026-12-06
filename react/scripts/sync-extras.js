@@ -37,9 +37,17 @@ for (const name of [
 ]) {
   const page = resolve(target, name, "index.html");
   const html = await readFile(page, "utf8");
-  await writeFile(page, html
+  let synchronizedHtml = html
     .replaceAll("../cartas/index.html", "../../cartas.html")
-    .replaceAll("../../assets/audio/hasta-ese-entonces.mp3", "../../audio/hasta-ese-entonces.mp3"), "utf8");
+    .replaceAll("../../assets/audio/hasta-ese-entonces.mp3", "../../audio/hasta-ese-entonces.mp3");
+  const registrationScript = '<script src="/assets-register-sw.js"></script>';
+  if (!synchronizedHtml.includes(registrationScript)) {
+    synchronizedHtml = synchronizedHtml.replace(
+      /<\/body>/i,
+      `  ${registrationScript}\n</body>`
+    );
+  }
+  await writeFile(page, synchronizedHtml, "utf8");
 }
 
 console.log("Experiencias románticas sincronizadas para React/Vite.");

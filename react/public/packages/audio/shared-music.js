@@ -217,17 +217,27 @@
     }
 
     let shouldPlay = false;
-    try { shouldPlay = localStorage.getItem(PLAY_KEY) === "true"; } catch {}
+    try {
+      const savedPlaybackState = localStorage.getItem(PLAY_KEY);
+      shouldPlay = savedPlaybackState === null || savedPlaybackState === "true";
+      if (savedPlaybackState === null) localStorage.setItem(PLAY_KEY, "true");
+    } catch {}
     if (shouldPlay && audio.src && audio.paused) {
-      try {
-        await audio.play();
+      const tryPlay = () => audio.play().then(() => {
         hideActivationPrompt();
-      } catch {
+        updateControls();
+      }).catch(() => {
         waitForGesture();
         showActivationPrompt();
+      });
+      if (audio.readyState >= 1) {
+        tryPlay();
+      } else {
+        audio.addEventListener("loadedmetadata", tryPlay, { once: true });
       }
+    } else {
+      updateControls();
     }
-    updateControls();
     return api;
   }
 
@@ -285,6 +295,74 @@
     updateControls();
   }
 
+  function startPetalAnimation() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      body { isolation: isolate; }
+      .petals-layer {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        contain: strict;
+        pointer-events: none;
+      }
+      .petals-layer span {
+        position: absolute;
+        top: -24px;
+        width: var(--petal-size);
+        height: calc(var(--petal-size) * 1.4);
+        border-radius: 80% 0 80% 0;
+        background: linear-gradient(135deg, rgb(255 218 231 / 82%), rgb(225 110 160 / 65%));
+        opacity: 0;
+        animation: petal-fall var(--fall-duration) linear var(--fall-delay) infinite;
+      }
+      @keyframes petal-fall {
+        10%, 90% { opacity: 0.24; }
+        to {
+          transform: translate3d(var(--petal-drift), 110vh, 0) rotate(var(--petal-turn));
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const layer = document.createElement("div");
+    layer.className = "petals-layer";
+    layer.setAttribute("aria-hidden", "true");
+
+    const petals = [
+      [5, 13, 10, -2, "36px", "135deg"],
+      [19, 17, 15, -8, "-42px", "210deg"],
+      [34, 14, 12, -13, "28px", "160deg"],
+      [49, 19, 17, -5, "-34px", "240deg"],
+      [64, 15, 11, -11, "40px", "190deg"],
+      [79, 18, 14, -16, "-30px", "220deg"],
+      [94, 16, 16, -7, "32px", "175deg"]
+    ];
+
+    petals.forEach(([left, size, duration, delay, drift, rotation]) => {
+      const petal = document.createElement("span");
+      petal.style.left = `${left}%`;
+      petal.style.setProperty("--petal-size", `${size}px`);
+      petal.style.setProperty("--fall-duration", `${duration}s`);
+      petal.style.setProperty("--fall-delay", `${delay}s`);
+      petal.style.setProperty("--petal-drift", drift);
+      petal.style.setProperty("--petal-turn", rotation);
+      petal.style.animationPlayState = document.hidden ? "paused" : "running";
+      layer.appendChild(petal);
+    });
+
+    document.body.prepend(layer);
+    document.addEventListener("visibilitychange", () => {
+      layer.querySelectorAll("span").forEach((petal) => {
+        petal.style.animationPlayState = document.hidden ? "paused" : "running";
+      });
+    });
+  }
+
   const api = {
     audio,
     init,
@@ -314,6 +392,7 @@
   window.AlexandraMusic = api;
 
   function start() {
+    startPetalAnimation();
     document.querySelectorAll("[data-shared-music]").forEach(bind);
     init().catch((error) => console.warn("No se pudo iniciar el reproductor común:", error));
   }

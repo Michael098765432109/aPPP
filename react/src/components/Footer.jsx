@@ -6,7 +6,7 @@ export default function Footer({ label, full = false }) {
       <footer className="footer">
         <div className="container">
           <div className="footer__bottom">
-            <span>{label} · Para Alexandra</span>
+            <span>{label} · Para mi cahetona</span>
             <a className="footer__top-link" href="#contenido">
               Volver arriba
               <ArrowUpIcon />
@@ -22,11 +22,11 @@ export default function Footer({ label, full = false }) {
       <div className="container">
         <div className="footer__top">
           <div>
-            <a className="brand" href="index.html" aria-label="Para Alexandra, inicio">
+            <a className="brand" href="index.html" aria-label="Para mi cielito, inicio">
               <span className="brand__mark" aria-hidden="true">
                 A
               </span>
-              <span className="brand__text">Para Alexandra</span>
+              <span className="brand__text">Para mi cahetona</span>
             </a>
             <p className="footer__tagline">Lo hice pensando en ti.</p>
           </div>
@@ -46,7 +46,7 @@ export default function Footer({ label, full = false }) {
           </nav>
         </div>
         <div className="footer__bottom">
-          <span>© 2026 · Para Alexandra</span>
+          <span>© 2026 · Para mi cielito</span>
           <a className="footer__top-link" href="#contenido">
             Volver arriba
             <ArrowUpIcon />

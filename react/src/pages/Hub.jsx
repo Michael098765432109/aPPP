@@ -117,7 +117,7 @@ export default function Hub() {
               Unas cosas para ti
             </p>
             <h1 className="hero__title" id="hero-title" data-reveal style={{ "--delay": 90 }}>
-              <span className="hero__name">Alexandra,</span>
+              <span className="hero__name">mi cahetona,</span>
               <span className="hero__accent">algunas cosas que quería decirte.</span>
             </h1>
             <p className="hero__intro" data-reveal style={{ "--delay": 180 }}>
