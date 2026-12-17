@@ -45,6 +45,18 @@ const APPS = [
     href: "galeria.html",
     delay: 240,
     depth: "16px"
+  },
+  {
+    slot: "videos",
+    tone: "cyan",
+    index: "04",
+    kicker: "Recuerdos",
+    title: "Videos",
+    desc: "Videos para compartirte, con cariño, lo que siento.",
+    meta: "5 mensajes en video",
+    href: "/apps/videos/index.html",
+    delay: 360,
+    depth: "-10px"
   }
 ];
 
@@ -145,6 +157,9 @@ export default function Hub() {
                   <circle cx="16" cy="16" r="3" />
                 </svg>
                 Poner música
+              </a>
+              <a className="btn btn--ghost btn--lg" href="/apps/videos/index.html">
+                Ver los videos
               </a>
             </div>
             <p className="hero__micro" data-reveal style={{ "--delay": 340 }}>

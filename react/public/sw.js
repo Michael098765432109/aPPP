@@ -1,40 +1,46 @@
+importScripts('/assets-videos-list.js');
+
 // Sube esta versión manualmente cada vez que publiques cambios.
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v11';
 const CACHE_NAME = `para-alexandra-${CACHE_VERSION}`;
+const VIDEO_CACHE = 'videos-v1';
+const VIDEO_POSTERS = (self.VIDEOS || []).map((video) => video.poster).filter(Boolean);
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './sw.js',
   './assets-register-sw.js',
+  './assets-videos-list.js',
+  './assets-offline-videos.js',
   './assets-music.js',
   './favicon.ico',
   './logo.png',
   './manifest.webmanifest',
-  './audio/hasta-ese-entonces.mp3',
-  './icons/favicon-16.png',
-  './icons/favicon-32.png',
-  './icons/apple-touch-icon.png',
-  './icons/icon-192-maskable.png',
-  './icons/icon-192.png',
-  './icons/icon-512-maskable.png',
-  './icons/icon-512.png',
-  './img/01-luz-atardecer.jpg',
-  './img/02-luz-hora-dorada.jpg',
-  './img/03-calma-playa.jpg',
-  './img/04-noche-estrellas.jpg',
-  './img/05-noche-galaxia.jpg',
-  './img/06-noche-ciudad.jpg',
-  './img/07-noche-luces.jpg',
-  './img/08-detalle-flor.jpg',
-  './img/09-calma-oceano.jpg',
-  './img/aquella_tarde.jpeg',
-  './img/con_cariño_para_ti.jpeg',
-  './img/esa_tarde.jpeg',
-  './img/la_primera_vez.jpeg',
-  './img/momentos_juntos.jpeg',
-  './img/tus_ojos.jpeg',
-  './img/una_sonrisa_tuya.jpeg',
+  '/audio/hasta-ese-entonces.mp3',
+  '/icons/favicon-16.png',
+  '/icons/favicon-32.png',
+  '/icons/apple-touch-icon.png',
+  '/icons/icon-192-maskable.png',
+  '/icons/icon-192.png',
+  '/icons/icon-512-maskable.png',
+  '/icons/icon-512.png',
+  '/img/01-luz-atardecer.jpg',
+  '/img/02-luz-hora-dorada.jpg',
+  '/img/03-calma-playa.jpg',
+  '/img/04-noche-estrellas.jpg',
+  '/img/05-noche-galaxia.jpg',
+  '/img/06-noche-ciudad.jpg',
+  '/img/07-noche-luces.jpg',
+  '/img/08-detalle-flor.jpg',
+  '/img/09-calma-oceano.jpg',
+  '/img/aquella_tarde.jpeg',
+  '/img/con_cariño_para_ti.jpeg',
+  '/img/esa_tarde.jpeg',
+  '/img/la_primera_vez.jpeg',
+  '/img/momentos_juntos.jpeg',
+  '/img/tus_ojos.jpeg',
+  '/img/una_sonrisa_tuya.jpeg',
   './apps/tokens.css',
   './apps/base.css',
   './apps/cartas.css',
@@ -49,6 +55,9 @@ const PRECACHE_URLS = [
   './apps/cartas/index.html',
   './apps/musica/index.html',
   './apps/galeria/index.html',
+  './apps/videos/index.html',
+  './apps/videos.css',
+  ...VIDEO_POSTERS,
   './apps/musica/assets/js/musica.js'
 ];
 
@@ -60,7 +69,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME && key !== VIDEO_CACHE).map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
       .then((clients) => {
@@ -139,9 +150,64 @@ async function handleRangeRequest(request) {
   }
 }
 
+function unavailableVideoResponse() {
+  return new Response('Este video no está disponible sin conexión. Conéctate para descargarlo.', {
+    status: 503,
+    headers: {
+      'Cache-Control': 'no-store',
+      'Content-Type': 'text/plain; charset=utf-8'
+    }
+  });
+}
+
+async function handleVideosListRequest(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const networkRequest = new Request(request, { cache: 'no-cache' });
+    const response = await fetch(networkRequest);
+    if (response.status === 200) {
+      await cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    throw error;
+  }
+}
+
+async function handleVideoRequest(request) {
+  const cache = await caches.open(VIDEO_CACHE);
+  const cacheRequest = new Request(request.url, { method: 'GET' });
+  const cached = await cache.match(cacheRequest);
+
+  if (cached?.status === 200) {
+    if (request.headers.has('range')) {
+      return createRangeResponse(cached, request.headers.get('range'));
+    }
+    return cached;
+  }
+
+  try {
+    return await fetch(request);
+  } catch (error) {
+    return unavailableVideoResponse();
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+  if (new URL(request.url).pathname.startsWith('/videos/')) {
+    event.respondWith(handleVideoRequest(request));
+    return;
+  }
+
+  if (new URL(request.url).pathname === '/assets-videos-list.js') {
+    event.respondWith(handleVideosListRequest(request));
+    return;
+  }
 
   if (request.headers.has('range')) {
     event.respondWith(handleRangeRequest(request));

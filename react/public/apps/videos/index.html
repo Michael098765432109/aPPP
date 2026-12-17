@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#be185d" />
+  <title>Videos — Para mi cachetona</title>
+  <meta name="description" content="Pequeños instantes que merecen quedarse un poquito más." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/apps/tokens.css" />
+  <link rel="stylesheet" href="/apps/base.css" />
+  <link rel="stylesheet" href="/apps/videos.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <a class="brand" href="/index.html" aria-label="Volver al inicio">
+        <img class="brand__logo" src="/logo.png" alt="" width="36" height="36" />
+        <span class="brand__text">Para mi cachetona</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-shared-music data-default-track="/audio/hasta-ese-entonces.mp3" aria-pressed="false" aria-label="Reproducir música">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <a class="back-link" href="/index.html">Inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="videos-page container" id="contenido">
+    <header class="videos-page__intro">
+      <p class="eyebrow">Algo que quiero compartir contigo</p>
+      <h1 class="section-title">Quiero que sepas lo que siento.</h1>
+      <p class="section-sub">Te amo y me gustaría estar contigo. Mira estos videos con calma; lo que tú decidas importa y no tienes que responder ahora.</p>
+    </header>
+    <section class="video-grid" data-video-list aria-label="Videos"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>Videos · Para mi cachetona</span>
+        <a class="footer__top-link" href="#contenido">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets-videos-list.js"></script>
+  <script src="/assets-offline-videos.js"></script>
+  <script src="/assets-music.js"></script>
+  <script src="/assets-register-sw.js"></script>
+  <script>
+    (() => {
+      const list = document.querySelector('[data-video-list]');
+      const entries = new Map();
+      const videos = [];
+      let activeVideo = null;
+      let resumeMusic = false;
+
+      function retryFromCache(entry) {
+        if (entry.status === 'ready' && entry.player.error && !entry.retried) {
+          entry.retried = true;
+          entry.player.load();
+        }
+      }
+
+      window.VIDEOS.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'video-card';
+        const heading = document.createElement('h2');
+        heading.className = 'video-card__title';
+        heading.textContent = item.title;
+        const caption = document.createElement('p');
+        caption.className = 'video-card__caption';
+        caption.textContent = item.caption;
+        const player = document.createElement('video');
+        player.controls = true;
+        player.playsInline = true;
+        player.preload = 'metadata';
+        player.defaultMuted = false;
+        player.muted = false;
+        player.volume = 1;
+        player.src = item.src;
+        if (item.poster) player.poster = item.poster;
+
+        const media = document.createElement('div');
+        media.className = 'video-card__media';
+        const soundButton = document.createElement('button');
+        soundButton.className = 'video-card__sound';
+        soundButton.type = 'button';
+        function updateSoundButton() {
+          const enabled = !player.muted;
+          soundButton.setAttribute('aria-pressed', String(enabled));
+          soundButton.setAttribute('aria-label', enabled ? 'Silenciar video' : 'Activar sonido del video');
+          soundButton.innerHTML = enabled
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>';
+        }
+        soundButton.addEventListener('click', () => {
+          player.muted = !player.muted;
+          if (!player.muted && player.volume === 0) player.volume = 1;
+          updateSoundButton();
+        });
+        player.addEventListener('volumechange', updateSoundButton);
+        updateSoundButton();
+        media.append(player, soundButton);
+
+        const message = document.createElement('p');
+        message.className = 'video-card__message';
+        message.hidden = true;
+        message.setAttribute('role', 'status');
+        card.append(heading, caption, media, message);
+        list.appendChild(card);
+
+        const entry = { player, retried: false, status: 'pending' };
+        entries.set(item.src, entry);
+        videos.push(player);
+        player.addEventListener('loadedmetadata', () => {
+          entry.retried = false;
+          message.hidden = true;
+        });
+        player.addEventListener('play', () => {
+          if (activeVideo !== player) {
+            if (!activeVideo) {
+              const audio = window.AlexandraMusic && window.AlexandraMusic.audio;
+              resumeMusic = Boolean(audio && !audio.paused && !audio.muted);
+            }
+            activeVideo = player;
+            videos.forEach((other) => {
+              if (other !== player) other.pause();
+            });
+            if (window.AlexandraMusic) window.AlexandraMusic.pause();
+          }
+          message.hidden = true;
+        });
+        const releaseVideo = () => {
+          if (activeVideo !== player) return;
+          activeVideo = null;
+          const audio = window.AlexandraMusic && window.AlexandraMusic.audio;
+          if (resumeMusic && audio && !audio.muted) {
+            window.AlexandraMusic.play().catch((error) => {
+              console.error('No se pudo reanudar la música compartida:', error);
+            });
+          }
+          resumeMusic = false;
+        };
+        player.addEventListener('pause', releaseVideo);
+        player.addEventListener('ended', releaseVideo);
+        player.addEventListener('error', () => {
+          if (entry.status === 'ready' && !entry.retried) {
+            entry.retried = true;
+            player.load();
+            return;
+          }
+          message.textContent = 'No se pudo cargar este video. Intenta reproducirlo de nuevo.';
+          message.hidden = false;
+          releaseVideo();
+        });
+      });
+
+      if (window.AlexandraMusic && window.AlexandraMusic.audio) {
+        const audio = window.AlexandraMusic.audio;
+        audio.addEventListener('volumechange', () => {
+          if (activeVideo && audio.muted) resumeMusic = false;
+        });
+        audio.addEventListener('play', () => {
+          if (activeVideo) {
+            if (!audio.muted) resumeMusic = true;
+            window.AlexandraMusic.pause();
+          }
+        });
+      }
+
+      window.addEventListener('alexandra-video-status', (event) => {
+        const entry = entries.get(event.detail.src);
+        if (!entry) return;
+        entry.status = event.detail.status;
+        retryFromCache(entry);
+      });
+
+      if (window.OfflineVideos) {
+        window.OfflineVideos.ready.then(() => {
+          Object.entries(window.OfflineVideos.getStatuses()).forEach(([src, state]) => {
+            const entry = entries.get(src);
+            if (!entry) return;
+            entry.status = state.status;
+            retryFromCache(entry);
+          });
+        }).catch((error) => {
+          console.error('No se pudo preparar la reproducción de videos:', error);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

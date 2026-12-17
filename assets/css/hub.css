@@ -426,6 +426,12 @@
   bottom: 1.5rem;
 }
 
+.orbit__slot--videos {
+  top: 0;
+  right: 0;
+  width: min(24rem, 31vw);
+}
+
 /* Tarjeta de app */
 
 .app-card {

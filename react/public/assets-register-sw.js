@@ -1,3 +1,25 @@
+function loadOfflineVideoAssets() {
+  if (window.OfflineVideos) return;
+  const downloaderScript = document.createElement('script');
+  downloaderScript.src = '/assets-offline-videos.js';
+  downloaderScript.addEventListener('error', () => {
+    console.error('No se pudo cargar el descargador de videos sin conexión.');
+  }, { once: true });
+  document.head.appendChild(downloaderScript);
+}
+
+if (Array.isArray(window.VIDEOS)) {
+  loadOfflineVideoAssets();
+} else {
+  const videoListScript = document.createElement('script');
+  videoListScript.src = '/assets-videos-list.js';
+  videoListScript.addEventListener('load', loadOfflineVideoAssets, { once: true });
+  videoListScript.addEventListener('error', () => {
+    console.error('No se pudo cargar la lista de videos.');
+  }, { once: true });
+  document.head.appendChild(videoListScript);
+}
+
 if ('serviceWorker' in navigator) {
   const VERSION_KEY = 'alexandra-sw-version-applied';
   const FALLBACK_VERSION_PARAM = '__sw_version';
